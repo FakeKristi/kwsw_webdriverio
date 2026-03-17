@@ -9,15 +9,15 @@ class LoginPage extends Page {
      * define selectors using getter methods
      */
     public get inputUsername () {
-        return $('#username');
+        return $('#user');
     }
 
     public get inputPassword () {
-        return $('#password');
+        return $('#pass');
     }
 
     public get btnSubmit () {
-        return $('button[type="submit"]');
+        return $('#send');
     }
 
     /**

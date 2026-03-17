@@ -3,6 +3,7 @@
   "type": "module",
   "devDependencies": {
     "@types/node": "^25.4.0",
+    "@wdio/allure-reporter": "^9.26.1",
     "@wdio/cli": "^9.24.0",
     "@wdio/cucumber-framework": "^9.24.0",
     "@wdio/globals": "^9.23.0",
@@ -10,6 +11,7 @@
     "@wdio/visual-service": "^9.1.6",
     "expect-webdriverio": "^5.6.4",
     "wdio-json-html-reporter": "^1.5.14",
+    "wdio-json-reporter": "^4.0.1",
     "wdio-wait-for": "^3.1.1"
   },
   "scripts": {
