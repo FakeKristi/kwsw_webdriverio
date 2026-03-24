@@ -1,12 +1,14 @@
 Feature: The Internet Guinea Pig Website
 
-  Scenario Outline: As a user, I can log into the secure area
+  Scenario: As a user, I can log into the inventory page
 
     Given I am on the login page
-    When I login with <username> and <password>
-    Then I should see a flash message saying <message>
+    When I login with standard_user and secret_sauce
+    Then The url path should be inventory.html
 
-    Examples:
-      | username | password             | message                        |
-      | auzb | iodlawbk | You logged into a secure area! |
-      | foobar   | iodlawbk               | Your username is invalid!      |
+
+  Scenario: As a loced out user, I can't log in
+
+    Given I am on the login page
+    When I login with locked_out_user and secret_sauce
+    Then I should see a flash message saying <message>

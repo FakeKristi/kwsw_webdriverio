@@ -1,3 +1,5 @@
+import { JSONReporter, HTMLReportGenerator } from 'wdio-json-html-reporter';
+
 export const config: WebdriverIO.Config = {
     //
     // ====================
@@ -125,12 +127,14 @@ export const config: WebdriverIO.Config = {
     // Test reporter for stdout.
     // The only one supported by default is 'dot'
     // see also: https://webdriver.io/docs/dot-reporter
-    reporters: ['jsonhtml'],
+    reporters: [
+        [JSONReporter, { outputFile: './reports/test-results.json', screenshotOption: 'OnFailure' }]
+    ],
 
     // If you are using Cucumber you need to specify the location of your step definitions.
     cucumberOpts: {
         // <string[]> (file/dir) require files before executing features
-        require: [''],
+        require: ['./features/step-definitions/*.ts'],
         // <boolean> show full backtrace for errors
         backtrace: false,
         // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
@@ -311,8 +315,19 @@ export const config: WebdriverIO.Config = {
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {<Object>} results object containing test results
      */
-    // onComplete: function(exitCode, config, capabilities, results) {
-    // },
+    onComplete: async function() {
+        const outputFilePath = './reports/test-report.html';
+        const jsonFolder = './reports'; // Directory where JSON reports are saved
+
+        // If you want to include historical data, specify the history JSON file path here.
+        const historyFile = './reports/history.json'; // Optional
+
+        // Optionally, generate aggregated history data before generating the HTML report.
+        // JSONReporter.generateAggregateHistory({ reportPaths: jsonFolder, historyPath: historyFile });
+
+        const reportGenerator = new HTMLReportGenerator(outputFilePath, historyFile);
+        await reportGenerator.convertJSONFolderToHTML(jsonFolder);
+    }
     /**
     * Gets executed when a refresh happens.
     * @param {string} oldSessionId session ID of the old session
